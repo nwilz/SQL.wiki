@@ -30,3 +30,13 @@ This query inserts any missing designations into the project
 `and desig_code in(select interface_id_number from UDEL18.client_update where match1 = 'Active' and match2 = 'R');`
 
 This query updates any existing designation in the project to be active, that are inactive and should not be
+
+## update inactive.sql
+
+`update campus.desig_codes set active = 0`
+`where group_display_name = 'UDEL18' and active = 1`
+`and (desig_code not in(select interface_id_number from UDEL18.client_update)`
+`or desig_code in(select interface_id_number from UDEL18.client_update where match2 <> 'R'))`
+`and desig_code <> 'OTHER' and desig_code <> '00UD0006';`
+
+This query updates any designations that are active that should be inactive
