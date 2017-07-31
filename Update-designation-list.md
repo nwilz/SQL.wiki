@@ -24,3 +24,9 @@ This query will update the active designations
 `and interface_id_number not in(select desig_code from campus.desig_codes where group_display_name = 'UDEL18');`
 
 This query inserts any missing designations into the project
+
+`update campus.desig_codes set active = 1`
+`where active = 0 and group_display_name = 'UDEL18'`
+`and desig_code in(select interface_id_number from UDEL18.client_update where match1 = 'Active' and match2 = 'R');`
+
+This query updates any existing designation in the project to be active, that are inactive and should not be
